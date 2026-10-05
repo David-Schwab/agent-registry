@@ -8,3 +8,9 @@ packages:
     description: Format für Störungsberichte mit Auswirkung, Zeitlinie, Evidenz, Ursachenvermutung,
       verworfenen Alternativen und maschinenlesbarem Abschluss. Verwenden, wenn ein
       Störungsbericht geschrieben wird.
+  rca-method:
+    kind: Skill
+    path: skills/rca-method
+    description: Hypothesengetriebenes Vorgehen bei der Ursachenanalyse einer Störung,
+      vom Alert über Änderungen und Metriken bis zu den Logs. Verwenden, wenn ein
+      Alert untersucht wird.
