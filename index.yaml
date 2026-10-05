@@ -1,0 +1,10 @@
+# Paketverzeichnis der Registry, gepflegt von `agentc publish`.
+apiVersion: agentc/v0.1
+kind: RegistryIndex
+packages:
+  incident-report-format:
+    kind: Skill
+    path: skills/incident-report-format
+    description: Format für Störungsberichte mit Auswirkung, Zeitlinie, Evidenz, Ursachenvermutung,
+      verworfenen Alternativen und maschinenlesbarem Abschluss. Verwenden, wenn ein
+      Störungsbericht geschrieben wird.
