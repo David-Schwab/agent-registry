@@ -1,0 +1,293 @@
+[
+  {
+    "name": "docs_list",
+    "description": "List of Official Prometheus Documentation Files.",
+    "annotations": {
+      "title": "List Documentation",
+      "readOnlyHint": true
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "docs_read",
+    "description": "Read the named markdown file containing official Prometheus documentation from the prometheus/docs repo",
+    "annotations": {
+      "title": "Read Documentation",
+      "readOnlyHint": true
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "file": {
+          "type": "string",
+          "description": "the name of the documentation file to read"
+        }
+      },
+      "required": [
+        "file"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "docs_search",
+    "description": "Search the markdown files containing official Prometheus documentation from the prometheus/docs repo",
+    "annotations": {
+      "title": "Search Documentation",
+      "readOnlyHint": true
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "the query to search for in documentation"
+        },
+        "limit": {
+          "type": "integer",
+          "description": "maximum number of search results to return"
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "label_names",
+    "description": "Returns the unique label names present in the block in sorted order by given time range and matches",
+    "annotations": {
+      "title": "Label Names",
+      "readOnlyHint": true
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "matches": {
+          "type": [
+            "null",
+            "array"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "description": "series selector arguments to filter label names"
+        },
+        "start_time": {
+          "type": "string",
+          "description": "start timestamp for the query. Accepts: Unix epoch seconds, RFC3339, or a duration string relative to now (e.g. 5m, 1h30m, etc). Defaults to 5m ago."
+        },
+        "end_time": {
+          "type": "string",
+          "description": "end timestamp for the query. Accepts: Unix epoch seconds, RFC3339, or a duration string relative to now (e.g. 5m, 1h30m, etc). Defaults to current time."
+        },
+        "truncation_limit": {
+          "type": "integer",
+          "description": "truncation limit for query response in number of lines/entries, set to -1 to disable truncation"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "label_values",
+    "description": "Performs a query for the values of the given label, time range and matches",
+    "annotations": {
+      "title": "Label Values",
+      "readOnlyHint": true
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string",
+          "description": "the label to query values for,required"
+        },
+        "matches": {
+          "type": [
+            "null",
+            "array"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "description": "series selector arguments to filter label values"
+        },
+        "start_time": {
+          "type": "string",
+          "description": "start timestamp for the query. Accepts: Unix epoch seconds, RFC3339, or a duration string relative to now (e.g. 5m, 1h30m, etc). Defaults to 5m ago."
+        },
+        "end_time": {
+          "type": "string",
+          "description": "end timestamp for the query. Accepts: Unix epoch seconds, RFC3339, or a duration string relative to now (e.g. 5m, 1h30m, etc). Defaults to current time."
+        },
+        "truncation_limit": {
+          "type": "integer",
+          "description": "truncation limit for query response in number of lines/entries, set to -1 to disable truncation"
+        }
+      },
+      "required": [
+        "label"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "list_alerts",
+    "description": "List all active alerts",
+    "annotations": {
+      "title": "List Alerts",
+      "readOnlyHint": true
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "list_rules",
+    "description": "List all alerting and recording rules that are loaded",
+    "annotations": {
+      "title": "List Rules",
+      "readOnlyHint": true
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "metric_metadata",
+    "description": "Returns metadata about metrics currently scraped by the metric name.",
+    "annotations": {
+      "title": "Metric Metadata",
+      "readOnlyHint": true
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "metric": {
+          "type": "string",
+          "description": "metric name to retrieve metadata for, all metrics if empty"
+        },
+        "limit": {
+          "type": "string",
+          "description": "maximum number of metrics to return"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "query",
+    "description": "Execute an instant query against the Prometheus datasource",
+    "annotations": {
+      "title": "Instant Query",
+      "readOnlyHint": true
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "the PromQL query to execute"
+        },
+        "timestamp": {
+          "type": "string",
+          "description": "evaluation timestamp for the instant query. Accepts: Unix epoch seconds, RFC3339, or a duration string relative to now e.g. 5m, 1h30m, etc. Defaults to current time."
+        },
+        "truncation_limit": {
+          "type": "integer",
+          "description": "truncation limit for query response in number of lines/entries, set to -1 to disable truncation"
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "range_query",
+    "description": "Execute a range query against the Prometheus datasource",
+    "annotations": {
+      "title": "Range Query",
+      "readOnlyHint": true
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "the PromQL query to execute"
+        },
+        "step": {
+          "type": "string",
+          "description": "query resolution step width in Go duration format (e.g. '30s', '5m', '1h'), auto-set if unspecified"
+        },
+        "start_time": {
+          "type": "string",
+          "description": "start timestamp for the query. Accepts: Unix epoch seconds, RFC3339, or a duration string relative to now (e.g. 5m, 1h30m, etc). Defaults to 5m ago."
+        },
+        "end_time": {
+          "type": "string",
+          "description": "end timestamp for the query. Accepts: Unix epoch seconds, RFC3339, or a duration string relative to now (e.g. 5m, 1h30m, etc). Defaults to current time."
+        },
+        "truncation_limit": {
+          "type": "integer",
+          "description": "truncation limit for query response in number of lines/entries, set to -1 to disable truncation"
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "series",
+    "description": "Finds series by label matches",
+    "annotations": {
+      "title": "Find Series",
+      "readOnlyHint": true
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "matches": {
+          "type": [
+            "null",
+            "array"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "description": "series selector arguments that select the series to return,required"
+        },
+        "start_time": {
+          "type": "string",
+          "description": "start timestamp for the query. Accepts: Unix epoch seconds, RFC3339, or a duration string relative to now (e.g. 5m, 1h30m, etc). Defaults to 5m ago."
+        },
+        "end_time": {
+          "type": "string",
+          "description": "end timestamp for the query. Accepts: Unix epoch seconds, RFC3339, or a duration string relative to now (e.g. 5m, 1h30m, etc). Defaults to current time."
+        },
+        "truncation_limit": {
+          "type": "integer",
+          "description": "truncation limit for query response in number of lines/entries, set to -1 to disable truncation"
+        }
+      },
+      "required": [
+        "matches"
+      ],
+      "additionalProperties": false
+    }
+  }
+]

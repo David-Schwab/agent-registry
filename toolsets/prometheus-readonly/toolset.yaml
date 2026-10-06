@@ -1,0 +1,15 @@
+apiVersion: agentc/v0.1
+kind: Toolset
+name: prometheus-readonly
+version: 1.0.0
+description: Metriken, Alerts und Regeln aus Prometheus, nur lesend über prometheus-mcp.
+server:
+  id: io.github.prometheus/prometheus-mcp
+  version: 0.18.0
+  image: ghcr.io/tjhop/prometheus-mcp-server:v0.18.0@sha256:f36084c0b510b8cfb43e03cdaaa83011f3618884b37a4ffe89a46f6241ada0fc
+  transport: streamable-http
+  config: {mcp.tools: [core, list_alerts, list_rules]}
+tools: [query, range_query, list_alerts, list_rules, label_values, series]
+provides: [metrics.query, alerts.list]
+expect: {readOnlyHint: true}
+snapshot: tools.snapshot.json   # tools/list des Servers vom 2026-10-10 (11 Tools, alle readOnlyHint=true)
