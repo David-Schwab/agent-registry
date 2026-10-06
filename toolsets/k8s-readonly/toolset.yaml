@@ -1,0 +1,15 @@
+apiVersion: agentc/v0.1
+kind: Toolset
+name: k8s-readonly
+version: 1.0.0
+description: Kubernetes nur lesend über den kubernetes-mcp-server (read_only, Secrets gesperrt, RBAC view).
+server:
+  id: io.github.containers/kubernetes-mcp-server     # Reverse-DNS wie in der MCP Registry
+  version: 0.0.67
+  image: quay.io/containers/kubernetes_mcp_server:v0.0.67@sha256:e47f6ccc5347e1ea6be495d8d9ab55ac8a995fe87800fb984fa770cebe14ad44
+  transport: streamable-http
+  config: {read_only: true, toolsets: [core], denied_resources: [Secret]}
+tools: [pods_list_in_namespace, pods_get, pods_log, events_list, resources_list, resources_get]
+provides: [k8s.logs, k8s.changes, k8s.events, k8s.resources]
+expect: {readOnlyHint: true}
+snapshot: tools.snapshot.json   # tools/list des Servers vom 2026-10-01 (13 Tools, alle readOnlyHint=true)
