@@ -11,8 +11,8 @@ packages:
   it-ops-base:
     kind: AbstractAgent
     path: agents/it-ops-base
-    description: Gemeinsame Regeln für IT-Ops-Agenten (Rolle, Dokumentation, Eskalation,
-      Kommunikation, Verbote). Nicht betreibbar.
+    description: Gemeinsame Regeln für IT-Ops-Agenten. Neu gegliedert, Schweregrad
+      und Eskalation im Abschnitt «Umgang mit Störungen». Nicht betreibbar.
   k8s-readonly:
     kind: Toolset
     path: toolsets/k8s-readonly
