@@ -8,6 +8,11 @@ packages:
     description: Format für Störungsberichte mit Auswirkung, Zeitlinie, Evidenz, Ursachenvermutung,
       verworfenen Alternativen und maschinenlesbarem Abschluss. Verwenden, wenn ein
       Störungsbericht geschrieben wird.
+  k8s-readonly:
+    kind: Toolset
+    path: toolsets/k8s-readonly
+    description: Kubernetes nur lesend über den kubernetes-mcp-server (read_only,
+      Secrets gesperrt, RBAC view).
   rca-method:
     kind: Skill
     path: skills/rca-method
