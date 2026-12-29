@@ -13,6 +13,10 @@ packages:
     path: toolsets/k8s-readonly
     description: Kubernetes nur lesend über den kubernetes-mcp-server (read_only,
       Secrets gesperrt, RBAC view).
+  prometheus-readonly:
+    kind: Toolset
+    path: toolsets/prometheus-readonly
+    description: Metriken, Alerts und Regeln aus Prometheus, nur lesend über prometheus-mcp.
   rca-method:
     kind: Skill
     path: skills/rca-method
